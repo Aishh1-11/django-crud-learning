@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>customer purchase</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .form-box {
+        background: #fff;
+        padding: 20px 25px;
+        border-radius: 8px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        width: 300px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-size: 14px;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: green;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #006400;
+    }
+</style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Product sale details</h2>
+
+    <form method = "post" action = " {% url 'save_sale' %}">
+        {% csrf_token %}
+
+        <label>Customer name</label>
+        <input type="text" placeholder="Enter Customer Name" name="cust_name">
+
+        <label>Mobile number</label>
+        <input type="number" placeholder="Enter Customer mobile number" name="cust_num">
+
+        <label>Product</label>
+        <input type="text" placeholder="Enter product" name="product">
+
+        <label>Quantity</label>
+        <input type="number" placeholder="Enter quantity" name="quantity">
+
+        <label>Amount</label>
+        <input type="number" placeholder="Amount" name="amount">
+
+        <label>date</label>
+        <input type="date" placeholder="Date" name="sale_date">
+
+
+
+
+
+
+
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+</body>
+</html>

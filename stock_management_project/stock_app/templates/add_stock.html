@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add Stock</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .form-box {
+        background: #fff;
+        padding: 20px 25px;
+        border-radius: 8px;
+        box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        width: 300px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    label {
+        font-size: 14px;
+        margin-bottom: 5px;
+        display: block;
+    }
+
+    input {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: green;
+        color: #fff;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #006400;
+    }
+</style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Add Stock</h2>
+
+    <form method = "post" action = " {% url 'save_stock' %}">
+        {% csrf_token %}
+        <label>Product</label>
+        <input type="text" placeholder="Enter product" name="product">
+
+        <label>Quantity</label>
+        <input type="number" placeholder="Enter quantity" name="quantity">
+
+        <label>Cost Price</label>
+        <input type="number" placeholder="Enter price" name="cost_price">
+
+        <label>Retail Price</label>
+        <input type="number" placeholder="Enter price" name="ret_price">
+
+        <label>Purchase date</label>
+        <input type="date" placeholder="Enter price" name="pur_date">
+
+        <label>Expiry date</label>
+        <input type="date" placeholder="Enter price" name="exp_date">
+
+
+
+
+
+
+        <button type="submit">Save</button>
+    </form>
+</div>
+
+</body>
+</html>
